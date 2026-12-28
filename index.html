@@ -299,24 +299,56 @@
 </style>
 <!-- FESTIVE SEASONAL START -->
 <style>
-.hero{padding-top:58px}
-.festive-lights{position:absolute;top:0;left:0;width:100%;height:56px;pointer-events:none}
+.hero{padding-top:62px}
+.festive-lights{position:absolute;top:0;left:0;width:100%;height:62px;pointer-events:none}
 .festive-lights svg{display:block;width:100%;height:100%}
-.festive-lights circle{animation:ft 3.2s ease-in-out infinite}
-.festive-lights circle:nth-of-type(3n){animation-delay:-1.1s}
-.festive-lights circle:nth-of-type(3n+1){animation-delay:-2.2s}
-@keyframes ft{50%{opacity:.4}}
+.festive-lights .b,.festive-lights .h{animation:fb 1.5s ease-in-out infinite}
+.festive-lights .g2{animation-delay:-.75s}
+.festive-lights .g3{animation-delay:-.37s}
+.festive-lights .g4{animation-delay:-1.12s}
+@keyframes fb{0%,100%{opacity:.18}45%,65%{opacity:1}}
 .seasonal-line{margin-top:10px;font-size:10.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#8a3b32}
 .seasonal-line span{color:var(--gold)}
 .snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:50}
-.snow i{position:absolute;top:-12px;left:var(--x);width:var(--z);height:var(--z);border-radius:50%;background:#fff;box-shadow:0 0 3px rgba(31,61,47,.35);opacity:var(--o);animation:ff var(--d) linear infinite,fs var(--s) ease-in-out infinite alternate;animation-delay:var(--l),var(--l)}
-.snow i:nth-child(3n){--z:3px;--o:.5;--d:15s;--s:3s}
-.snow i:nth-child(3n+1){--z:5px;--o:.75;--d:11s;--s:4s}
-.snow i:nth-child(3n+2){--z:4px;--o:.62;--d:13s;--s:3.5s}
-@keyframes ff{to{transform:translateY(105vh)}}
-@keyframes fs{from{margin-left:-10px}to{margin-left:10px}}
-.fp .snow i,.fp .festive-lights circle{animation-play-state:paused}
-@media (prefers-reduced-motion:reduce){.snow{display:none}.festive-lights circle{animation:none}}
+.snow i{position:absolute;top:-24px;left:var(--x);font-style:normal;line-height:1;font-size:var(--z);color:var(--c);opacity:var(--o);text-shadow:0 0 5px rgba(255,255,255,.8);will-change:transform;animation:ff var(--d) linear infinite;animation-delay:var(--l)}
+.snow i:nth-child(3n){--z:9px;--c:#fff;--o:.8;--d:12s}
+.snow i:nth-child(3n+1){--z:14px;--c:#fff;--o:.9;--d:9s}
+.snow i:nth-child(3n+2){--z:11px;--c:#fff;--o:.75;--d:14s}
+@keyframes ff{0%{transform:translate3d(0,0,0)}25%{transform:translate3d(10px,27vh,0)}50%{transform:translate3d(-8px,54vh,0)}75%{transform:translate3d(10px,80vh,0)}100%{transform:translate3d(0,108vh,0)}}
+.fp .snow i,.fp .festive-lights .b,.fp .festive-lights .h{animation-play-state:paused}
+/* dark Christmas theme (removed with FESTIVE = False) */
+:root{--ivory:#0c1c16;--cream:#162d24;--card:#142921;--line:rgba(212,175,95,.22);--muted:#c5d1c9;--ink:#f8f4ea}
+body{background-color:#0c1c16;background-image:radial-gradient(ellipse at 50% -5%,rgba(212,175,95,.16),transparent 55%),radial-gradient(ellipse at 50% 0%,#143025,#0c1c16 60%);color:#f8f4ea}
+.emblem circle[fill="#fbf7ef"]{fill:#10241c}
+.emblem path[fill="#fbf7ef"]{fill:#e8eef0}
+.hero .mountains path{fill:#d7c6a3}
+.eyebrow{color:#e2c27a}
+.brand{color:#faf3e0;text-shadow:0 0 18px rgba(245,203,105,.35)}
+.tagline,.cat-head p{color:#d7c6a3}
+.seasonal-line{color:#f0a3a8}
+.controls{background:rgba(12,28,22,.94);border-bottom-color:rgba(212,175,95,.25)}
+#search{background:#142921;color:#f8f4ea;border-color:rgba(212,175,95,.35)}
+#search::placeholder{color:#9fb4a8}
+#search:focus{border-color:#d4a84f;box-shadow:0 0 0 3px rgba(212,168,79,.25)}
+.search-wrap svg{stroke:#9fb4a8}
+#clear{background:#1d3a2e;color:#f8f4ea}
+.tab{background:#162d24;color:#f8f4ea;border-color:rgba(212,175,95,.45)}
+.tab.is-active,.tab[aria-selected="true"]{background:#9b1c2c;border-color:#d4a84f;color:#fff7ea;box-shadow:0 2px 10px rgba(155,28,44,.45)}
+.cat-head h2{color:#f5cb69}
+.items{background:#142921;border-color:rgba(212,175,95,.28);box-shadow:0 4px 16px rgba(0,0,0,.35)}
+.item{border-bottom-color:rgba(212,175,95,.2)}
+.name{color:#f8f4ea}
+.desc{color:#c5d1c9}
+.price{color:#f5cb69}
+.veg{background:#f4fbf6;border-color:#3cc45a}
+.veg::after{background:#22a041}
+.dots{border-bottom-color:rgba(212,175,95,.4)}
+.empty{color:#d7c6a3}
+footer{background:#08130f;border-top:1px solid rgba(212,175,95,.35)}
+footer .mtn{background:#0c1c16}
+footer .mtn path{fill:#08130f}
+footer .resort{color:#f5cb69}
+footer .place{color:#f3ecdf}
 @media print{.snow,.festive-lights{display:none}}
 </style>
 <!-- FESTIVE SEASONAL END -->
@@ -327,7 +359,7 @@
   <!-- ============ HEADER ============ -->
   <header class="hero">
 <!-- FESTIVE SEASONAL START -->
-    <div class="festive-lights" aria-hidden="true"><svg viewBox="0 0 390 56" preserveAspectRatio="none"><path d="M0 6 Q65 50 130 6 T260 6 T390 6" fill="none" stroke="#6b5a3a" stroke-width="1" opacity=".7"/><g stroke="#6b5a3a" stroke-width="1"><line x1="15" y1="14" x2="15" y2="19"/><circle cx="15" cy="23" r="4" fill="#d8b978"/><line x1="45" y1="25" x2="45" y2="30"/><circle cx="45" cy="34" r="4" fill="#e0a458"/><line x1="75" y1="27" x2="75" y2="32"/><circle cx="75" cy="36" r="4" fill="#3f7a58"/><line x1="105" y1="18" x2="105" y2="23"/><circle cx="105" cy="27" r="4" fill="#a8453a"/><line x1="135" y1="9" x2="135" y2="14"/><circle cx="135" cy="18" r="4" fill="#d8b978"/><line x1="165" y1="22" x2="165" y2="27"/><circle cx="165" cy="31" r="4" fill="#e0a458"/><line x1="195" y1="28" x2="195" y2="33"/><circle cx="195" cy="37" r="4" fill="#3f7a58"/><line x1="225" y1="22" x2="225" y2="27"/><circle cx="225" cy="31" r="4" fill="#a8453a"/><line x1="255" y1="9" x2="255" y2="14"/><circle cx="255" cy="18" r="4" fill="#d8b978"/><line x1="285" y1="18" x2="285" y2="23"/><circle cx="285" cy="27" r="4" fill="#e0a458"/><line x1="315" y1="27" x2="315" y2="32"/><circle cx="315" cy="36" r="4" fill="#3f7a58"/><line x1="345" y1="25" x2="345" y2="30"/><circle cx="345" cy="34" r="4" fill="#a8453a"/><line x1="375" y1="14" x2="375" y2="19"/><circle cx="375" cy="23" r="4" fill="#d8b978"/></g></svg></div>
+    <div class="festive-lights" aria-hidden="true"><svg viewBox="0 0 390 62" preserveAspectRatio="none"><path d="M0 6 Q65 50 130 6 T260 6 T390 6" fill="none" stroke="#d4a84f" stroke-width="1.2" opacity=".8"/><g stroke="#d4a84f" stroke-width="1"><line x1="15" y1="14" x2="15" y2="18"/><circle class="h g1" cx="15" cy="23" r="10" fill="#fbbf24" opacity=".45"/><circle class="b g1" cx="15" cy="23" r="5" fill="#fbbf24"/><line x1="45" y1="25" x2="45" y2="29"/><circle class="h g2" cx="45" cy="34" r="10" fill="#ef4444" opacity=".45"/><circle class="b g2" cx="45" cy="34" r="5" fill="#ef4444"/><line x1="75" y1="27" x2="75" y2="31"/><circle class="h g3" cx="75" cy="36" r="10" fill="#22c55e" opacity=".45"/><circle class="b g3" cx="75" cy="36" r="5" fill="#22c55e"/><line x1="105" y1="18" x2="105" y2="22"/><circle class="h g4" cx="105" cy="27" r="10" fill="#f97316" opacity=".45"/><circle class="b g4" cx="105" cy="27" r="5" fill="#f97316"/><line x1="135" y1="9" x2="135" y2="13"/><circle class="h g1" cx="135" cy="18" r="10" fill="#60a5fa" opacity=".45"/><circle class="b g1" cx="135" cy="18" r="5" fill="#60a5fa"/><line x1="165" y1="22" x2="165" y2="26"/><circle class="h g2" cx="165" cy="31" r="10" fill="#fbbf24" opacity=".45"/><circle class="b g2" cx="165" cy="31" r="5" fill="#fbbf24"/><line x1="195" y1="28" x2="195" y2="32"/><circle class="h g3" cx="195" cy="37" r="10" fill="#ef4444" opacity=".45"/><circle class="b g3" cx="195" cy="37" r="5" fill="#ef4444"/><line x1="225" y1="22" x2="225" y2="26"/><circle class="h g4" cx="225" cy="31" r="10" fill="#22c55e" opacity=".45"/><circle class="b g4" cx="225" cy="31" r="5" fill="#22c55e"/><line x1="255" y1="9" x2="255" y2="13"/><circle class="h g1" cx="255" cy="18" r="10" fill="#f97316" opacity=".45"/><circle class="b g1" cx="255" cy="18" r="5" fill="#f97316"/><line x1="285" y1="18" x2="285" y2="22"/><circle class="h g2" cx="285" cy="27" r="10" fill="#60a5fa" opacity=".45"/><circle class="b g2" cx="285" cy="27" r="5" fill="#60a5fa"/><line x1="315" y1="27" x2="315" y2="31"/><circle class="h g3" cx="315" cy="36" r="10" fill="#fbbf24" opacity=".45"/><circle class="b g3" cx="315" cy="36" r="5" fill="#fbbf24"/><line x1="345" y1="25" x2="345" y2="29"/><circle class="h g4" cx="345" cy="34" r="10" fill="#ef4444" opacity=".45"/><circle class="b g4" cx="345" cy="34" r="5" fill="#ef4444"/><line x1="375" y1="14" x2="375" y2="18"/><circle class="h g1" cx="375" cy="23" r="10" fill="#22c55e" opacity=".45"/><circle class="b g1" cx="375" cy="23" r="5" fill="#22c55e"/></g></svg></div>
     <!-- FESTIVE SEASONAL END -->
     <!-- Himalayan emblem: sun, snow peaks, pine trees -->
     <svg class="emblem" viewBox="0 0 120 120" aria-hidden="true">
@@ -1049,7 +1081,7 @@
 })();
 </script>
 <!-- FESTIVE SEASONAL START -->
-<div class="snow" aria-hidden="true"><i style="--x:32%;--l:-2s"></i><i style="--x:65%;--l:-1s"></i><i style="--x:54%;--l:-5s"></i><i style="--x:6%;--l:-8s"></i><i style="--x:4%;--l:-7s"></i><i style="--x:7%;--l:-1s"></i><i style="--x:42%;--l:-12s"></i><i style="--x:12%;--l:-3s"></i><i style="--x:63%;--l:-14s"></i><i style="--x:58%;--l:-6s"></i><i style="--x:98%;--l:-1s"></i><i style="--x:86%;--l:-4s"></i><i style="--x:14%;--l:-2s"></i><i style="--x:31%;--l:-12s"></i><i style="--x:18%;--l:-9s"></i><i style="--x:64%;--l:-6s"></i><i style="--x:55%;--l:-1s"></i><i style="--x:6%;--l:-3s"></i><i style="--x:68%;--l:-6s"></i><i style="--x:31%;--l:-9s"></i><i style="--x:45%;--l:-4s"></i><i style="--x:79%;--l:-10s"></i></div>
+<div class="snow" aria-hidden="true"><i style="--x:32%;--l:-2s">❄</i><i style="--x:65%;--l:-1s">✻</i><i style="--x:54%;--l:-5s">❅</i><i style="--x:6%;--l:-7s">❄</i><i style="--x:4%;--l:-6s">✻</i><i style="--x:7%;--l:-1s">❅</i><i style="--x:42%;--l:-12s">❄</i><i style="--x:12%;--l:-3s">✻</i><i style="--x:63%;--l:-13s">❅</i><i style="--x:58%;--l:-6s">❄</i><i style="--x:98%;--l:-1s">✻</i><i style="--x:86%;--l:-4s">❅</i><i style="--x:14%;--l:-2s">❄</i><i style="--x:31%;--l:-11s">✻</i><i style="--x:18%;--l:-8s">❅</i><i style="--x:64%;--l:-5s">❄</i><i style="--x:55%;--l:-1s">✻</i><i style="--x:6%;--l:-3s">❅</i><i style="--x:68%;--l:-6s">❄</i><i style="--x:31%;--l:-8s">✻</i><i style="--x:45%;--l:-4s">❅</i><i style="--x:79%;--l:-10s">❄</i><i style="--x:24%;--l:-8s">✻</i><i style="--x:53%;--l:-12s">❅</i><i style="--x:73%;--l:-4s">❄</i><i style="--x:98%;--l:-2s">✻</i><i style="--x:42%;--l:-11s">❅</i><i style="--x:15%;--l:-7s">❄</i></div>
 <script>document.addEventListener("visibilitychange",function(){document.documentElement.classList.toggle("fp",document.hidden)});</script>
 <!-- FESTIVE SEASONAL END -->
 </body>
