@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f3d2f">
+<meta name="description" content="Yati Cafe menu — Yoga Vedant Wellness Resort, Dhanaulti, Uttarakhand">
+<title>Yati Cafe · Yoga Vedant Wellness Resort</title>
+
+<!-- Google Fonts (falls back to system serif/sans if offline) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --ivory: #faf6ee;
+    --cream: #f3ecdf;
+    --card: #fffdf8;
+    --pine: #1f3d2f;
+    --pine-deep: #16301f;
+    --pine-soft: #2f5a44;
+    --gold: #b8924a;
+    --gold-light: #d8b978;
+    --terra: #b5623c;
+    --ink: #2a2620;
+    --muted: #7a7164;
+    --line: #e6dccb;
+    --veg: #2e8b3f;
+    --serif-display: "Cinzel", "Palatino Linotype", Palatino, Georgia, serif;
+    --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --sans: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    background: var(--ivory);
+    color: var(--ink);
+    line-height: 1.5;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(circle at 15% 0%, rgba(184,146,74,.08), transparent 45%),
+      radial-gradient(circle at 90% 20%, rgba(31,61,47,.06), transparent 40%);
+  }
+  .page { max-width: 640px; margin: 0 auto; }
+
+  /* ---------- Header ---------- */
+  .hero {
+    position: relative;
+    text-align: center;
+    padding: 34px 20px 26px;
+    color: var(--pine);
+    overflow: hidden;
+  }
+  .hero .emblem { width: 92px; height: 92px; margin: 0 auto 10px; display: block; }
+  .eyebrow {
+    font-size: 10.5px;
+    letter-spacing: .38em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+  }
+  .brand {
+    font-family: var(--serif-display);
+    font-weight: 700;
+    font-size: clamp(40px, 12vw, 56px);
+    letter-spacing: .14em;
+    line-height: 1.05;
+    margin: 6px 0 4px;
+    padding-left: .14em; /* balance letter-spacing */
+    color: var(--pine-deep);
+    text-shadow: 0 1px 0 rgba(255,255,255,.7);
+  }
+  .brand .amp { color: var(--terra); }
+  .ornament {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    margin: 8px auto 6px; width: 220px; max-width: 80%;
+  }
+  .ornament::before, .ornament::after {
+    content: ""; flex: 1; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold));
+  }
+  .ornament::after { background: linear-gradient(90deg, var(--gold), transparent); }
+  .ornament span {
+    width: 7px; height: 7px; transform: rotate(45deg);
+    border: 1px solid var(--gold); background: var(--ivory);
+  }
+  .tagline {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 19px;
+    color: var(--pine-soft);
+  }
+  .mountains { display: block; width: 100%; height: 46px; margin-top: 6px; }
+
+  /* ---------- Sticky controls ---------- */
+  .controls {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(250,246,238,.94);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+    padding: 10px 0 0;
+  }
+  .search-wrap { position: relative; padding: 0 16px 10px; }
+  .search-wrap svg {
+    position: absolute; left: 30px; top: 50%; transform: translateY(calc(-50% - 5px));
+    width: 17px; height: 17px; stroke: var(--muted); fill: none; stroke-width: 2;
+  }
+  #search {
+    width: 100%;
+    font-family: var(--sans);
+    font-size: 15px;
+    color: var(--ink);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 10px 40px 10px 40px;
+    outline: none;
+    box-shadow: 0 1px 2px rgba(31,61,47,.04);
+  }
+  #search:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(184,146,74,.18); }
+  #search::placeholder { color: #a59c8d; }
+  #search::-webkit-search-cancel-button, #search::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }
+  #clear {
+    position: absolute; right: 26px; top: 50%; transform: translateY(calc(-50% - 5px));
+    width: 24px; height: 24px; border: 0; border-radius: 50%;
+    background: var(--cream); color: var(--muted); font-size: 15px; line-height: 24px;
+    display: none; cursor: pointer;
+  }
+  .tabs {
+    display: flex; gap: 8px;
+    overflow-x: auto;
+    padding: 0 16px 10px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto;
+    font-family: var(--sans);
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--pine);
+    background: transparent;
+    border: 1px solid rgba(31,61,47,.25);
+    border-radius: 999px;
+    padding: 6px 14px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background .2s, color .2s;
+  }
+  .tab { text-decoration: none; display: inline-block; }
+  .tab.is-active,
+  .tab[aria-selected="true"] {
+    background: var(--pine);
+    border-color: var(--pine);
+    color: #f8f1e1;
+    box-shadow: 0 2px 6px rgba(31,61,47,.22);
+  }
+
+  /* ---------- Menu ---------- */
+  main { padding: 6px 16px 20px; }
+  .category { padding-top: 22px; scroll-margin-top: 120px; }
+  .cat-head { text-align: center; margin-bottom: 14px; }
+  .cat-head h2 {
+    font-family: var(--serif-display);
+    font-weight: 600;
+    font-size: 21px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--pine-deep);
+  }
+  .cat-head p {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 16.5px;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+  .cat-rule {
+    display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px;
+  }
+  .cat-rule::before, .cat-rule::after { content: ""; width: 36px; height: 1px; background: var(--gold-light); }
+  .cat-rule i { width: 5px; height: 5px; background: var(--terra); transform: rotate(45deg); display: block; }
+
+  .items {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: 0 2px 10px rgba(60,45,20,.05);
+    overflow: hidden;
+  }
+  .item {
+    display: flex; gap: 12px;
+    padding: 14px 14px;
+    border-bottom: 1px dashed var(--line);
+  }
+  .item:last-child { border-bottom: 0; }
+  .veg {
+    flex: 0 0 auto;
+    width: 15px; height: 15px;
+    margin-top: 5px;
+    border: 1.5px solid var(--veg);
+    border-radius: 3px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: #fff;
+  }
+  .veg::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--veg); }
+  .info { flex: 1 1 auto; min-width: 0; }
+  .row { display: flex; align-items: baseline; gap: 10px; }
+  .name {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 1.2;
+    color: var(--ink);
+    flex: 1 1 auto;
+  }
+  .dots { flex: 1 1 auto; border-bottom: 1px dotted #cbbfa9; min-width: 14px; transform: translateY(-4px); display: none; }
+  .price {
+    flex: 0 0 auto;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--pine);
+    white-space: nowrap;
+  }
+  .desc { font-size: 12.5px; font-weight: 300; color: var(--muted); margin-top: 3px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+  .tag {
+    font-size: 9.5px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    font-weight: 500;
+    padding: 1px 7px;
+    border-radius: 999px;
+  }
+  .tag-signature { background: rgba(184,146,74,.16); color: #8a6a2c; }
+  .tag-pahadi { background: rgba(31,61,47,.1); color: var(--pine-soft); }
+  .tag-spicy { background: rgba(181,98,60,.12); color: var(--terra); }
+  .tag-healthy, .tag-vegan { background: rgba(46,139,63,.11); color: #256f33; }
+  .tag-jain { background: rgba(31,61,47,.08); color: var(--pine); }
+  .tag-default { background: var(--cream); color: var(--muted); }
+
+  /* Elements hidden by search / category filters */
+  [hidden] { display: none !important; }
+
+  .empty {
+    display: none;
+    text-align: center;
+    padding: 50px 20px;
+    color: var(--muted);
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 19px;
+  }
+
+  /* ---------- Footer ---------- */
+  footer {
+    position: relative;
+    margin-top: 24px;
+    background: var(--pine-deep);
+    color: #f3ecdf;
+    text-align: center;
+    padding: 0 20px calc(30px + env(safe-area-inset-bottom));
+    overflow: hidden;
+  }
+  footer .mtn { display: block; width: 100%; height: 60px; background: var(--ivory); }
+  footer .logo { width: 44px; height: 44px; margin: 14px auto 8px; display: block; }
+  footer .resort {
+    font-family: var(--serif-display);
+    font-weight: 600;
+    font-size: 19px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+  }
+  footer .place {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 16px;
+    color: #d9d0bf;
+    margin-top: 3px;
+  }
+  footer .veg-legend {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-top: 16px; font-size: 11px; color: #cfc6b4; letter-spacing: .04em;
+  }
+  footer .small { margin-top: 10px; font-size: 10.5px; color: #9f988a; letter-spacing: .06em; }
+
+  @media (min-width: 560px) {
+    .dots { display: block; }
+    .name { flex: 0 1 auto; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ============ HEADER ============ -->
+  <header class="hero">
+    <!-- Himalayan emblem: sun, snow peaks, pine trees -->
+    <svg class="emblem" viewBox="0 0 120 120" aria-hidden="true">
+      <defs>
+        <linearGradient id="pineG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2f5a44"/><stop offset="1" stop-color="#16301f"/>
+        </linearGradient>
+      </defs>
+      <circle cx="60" cy="60" r="57" fill="#fbf7ef" stroke="#b8924a" stroke-width="1.5"/>
+      <circle cx="60" cy="60" r="52" fill="none" stroke="#b8924a" stroke-width=".6" stroke-dasharray="2 3"/>
+      <circle cx="60" cy="40" r="10" fill="#d8b978" opacity=".85"/>
+      <circle cx="60" cy="40" r="15" fill="none" stroke="#d8b978" stroke-width=".6" opacity=".6"/>
+      <!-- back ridge -->
+      <path d="M14 82 L34 50 L46 64 L62 36 L80 62 L92 52 L106 82 Z" fill="#8fae9a" opacity=".55"/>
+      <!-- front peaks -->
+      <path d="M12 86 L40 44 L54 62 L70 40 L108 86 Z" fill="url(#pineG)"/>
+      <!-- snow caps -->
+      <path d="M40 44 L33 55 L37 53 L40 57 L44 52 L47 55 Z" fill="#fbf7ef"/>
+      <path d="M70 40 L62 52 L66 50 L70 54 L74 49 L77 52 Z" fill="#fbf7ef"/>
+      <!-- pines -->
+      <g fill="#16301f">
+        <path d="M30 88 L34 78 L31 79 L35 72 L39 79 L36 78 L40 88 Z"/>
+        <path d="M82 88 L86 77 L83 78 L87 70 L91 78 L88 77 L92 88 Z"/>
+      </g>
+      <line x1="20" y1="88" x2="100" y2="88" stroke="#b8924a" stroke-width="1"/>
+      <text x="60" y="102" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="7" letter-spacing="2.2" fill="#b8924a">DHANAULTI</text>
+    </svg>
+    <div class="eyebrow">Est. in the Himalayas</div>
+    <h1 class="brand">Yati Cafe</h1>
+    <div class="ornament" aria-hidden="true"><span></span></div>
+    <p class="tagline">Mountain flavours, mindfully served</p>
+    <svg class="mountains" viewBox="0 0 400 46" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 46 L0 30 L50 12 L80 28 L120 6 L170 32 L210 16 L250 34 L300 10 L345 30 L400 18 L400 46 Z" fill="#1f3d2f" opacity=".08"/>
+      <path d="M0 46 L0 38 L60 24 L110 38 L160 20 L220 40 L280 26 L330 40 L400 28 L400 46 Z" fill="#1f3d2f" opacity=".12"/>
+    </svg>
+  </header>
+
+  <!-- ============ STICKY SEARCH + CATEGORY TABS ============ -->
+  <!-- Tabs are plain links to each category, so they still jump to a section when JavaScript is off. -->
+  <div class="controls">
+    <div class="search-wrap">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+      <input id="search" type="search" placeholder="Search dishes, e.g. paneer, chai…" autocomplete="off" aria-label="Search dishes">
+      <button id="clear" type="button" aria-label="Clear search">&times;</button>
+    </div>
+    <nav class="tabs" id="tabs" role="tablist" aria-label="Menu categories">
+      <a class="tab is-active" role="tab" href="#menu" data-category="all" aria-selected="true">All</a>
+      <a class="tab" role="tab" href="#cat-breakfast" data-category="breakfast" aria-selected="false">Breakfast</a>
+      <a class="tab" role="tab" href="#cat-snacks" data-category="snacks" aria-selected="false">Snacks &amp; Cafe Bites</a>
+      <a class="tab" role="tab" href="#cat-tea-coffee" data-category="tea-coffee" aria-selected="false">Tea &amp; Coffee</a>
+      <a class="tab" role="tab" href="#cat-mains" data-category="mains" aria-selected="false">Main Course</a>
+      <a class="tab" role="tab" href="#cat-rice-breads" data-category="rice-breads" aria-selected="false">Rice &amp; Breads</a>
+      <a class="tab" role="tab" href="#cat-thalis" data-category="thalis" aria-selected="false">Thalis</a>
+      <a class="tab" role="tab" href="#cat-sides" data-category="sides" aria-selected="false">Sides &amp; Extras</a>
+    </nav>
+  </div>
+
+  <!-- ============================================================
+       MENU  (51 dishes)
+       HOW TO UPDATE DISHES OR PRICES LATER:
+         * Each dish is one <div class="item"> block.
+         * Change the text inside <span class="name">, <p class="desc">
+           and <span class="price"> (keep the ₹ sign).
+         * Keep data-category the same as its section's data-category.
+         * Update data-search to lowercase words from the name,
+           description, category and common spelling variants.
+         * To add a dish, copy a whole <div class="item"> block.
+           To remove one, delete its block.
+         * Or edit tools/menu_real.py and run: python3 tools/build_static.py
+       ============================================================ -->
+  <main id="menu">
+
+    <!-- ===== Breakfast (10 items) ===== -->
+    <section class="category" id="cat-breakfast" data-category="breakfast">
+      <div class="cat-head">
+        <h2>Breakfast</h2>
+        <p>Hot parathas and morning favourites</p>
+        <div class="cat-rule" aria-hidden="true"><i></i></div>
+      </div>
+      <div class="items">
+
+        <!-- Aloo Paratha (2 Pc) -->
+        <div class="item" data-category="breakfast" data-search="aloo paratha 2 pc two whole-wheat parathas stuffed with spiced potatoes breakfast aloo alu potato">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Aloo Paratha (2 Pc)</span><span class="dots" aria-hidden="true"></span><span class="price">₹90</span></div>
+            <p class="desc">Two whole-wheat parathas stuffed with spiced potatoes</p>
+          </div>
+        </div>
+
+        <!-- Aloo Paratha (2 Pc) + Butter -->
+        <div class="item" data-category="breakfast" data-search="aloo paratha 2 pc butter two spiced potato parathas served with butter breakfast aloo alu potato makhan">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Aloo Paratha (2 Pc) + Butter</span><span class="dots" aria-hidden="true"></span><span class="price">₹110</span></div>
+            <p class="desc">Two spiced potato parathas served with butter</p>
+          </div>
+        </div>
+
+        <!-- Gobhi Paratha (2 Pc) -->
+        <div class="item" data-category="breakfast" data-search="gobhi paratha 2 pc two whole-wheat parathas stuffed with seasoned cauliflower breakfast gobhi gobi gobhy cauliflower">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Gobhi Paratha (2 Pc)</span><span class="dots" aria-hidden="true"></span><span class="price">₹100</span></div>
+            <p class="desc">Two whole-wheat parathas stuffed with seasoned cauliflower</p>
+          </div>
+        </div>
+
+        <!-- Gobhi Paratha (2 Pc) + Butter -->
+        <div class="item" data-category="breakfast" data-search="gobhi paratha 2 pc butter two cauliflower parathas served with butter breakfast gobhi gobi gobhy cauliflower makhan">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Gobhi Paratha (2 Pc) + Butter</span><span class="dots" aria-hidden="true"></span><span class="price">₹120</span></div>
+            <p class="desc">Two cauliflower parathas served with butter</p>
+          </div>
+        </div>
+
+        <!-- Pyaaz Paratha (2 Pc) -->
+        <div class="item" data-category="breakfast" data-search="pyaaz paratha 2 pc two whole-wheat parathas stuffed with spiced onions breakfast pyaaz pyaz pyaaj onion">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Pyaaz Paratha (2 Pc)</span><span class="dots" aria-hidden="true"></span><span class="price">₹90</span></div>
+            <p class="desc">Two whole-wheat parathas stuffed with spiced onions</p>
+          </div>
+        </div>
+
+        <!-- Pyaaz Paratha (2 Pc) + Butter -->
+        <div class="item" data-category="breakfast" data-search="pyaaz paratha 2 pc butter two onion parathas served with butter breakfast pyaaz pyaz pyaaj onion makhan">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Pyaaz Paratha (2 Pc) + Butter</span><span class="dots" aria-hidden="true"></span><span class="price">₹110</span></div>
+            <p class="desc">Two onion parathas served with butter</p>
+          </div>
+        </div>
+
+        <!-- Mix Veg Paratha (2 Pc) -->
+        <div class="item" data-category="breakfast" data-search="mix veg paratha 2 pc two whole-wheat parathas stuffed with mixed vegetables breakfast mix veg vegetable">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Mix Veg Paratha (2 Pc)</span><span class="dots" aria-hidden="true"></span><span class="price">₹110</span></div>
+            <p class="desc">Two whole-wheat parathas stuffed with mixed vegetables</p>
+          </div>
+        </div>
+
+        <!-- Mix Veg Paratha (2 Pc) + Butter -->
+        <div class="item" data-category="breakfast" data-search="mix veg paratha 2 pc butter two mixed vegetable parathas served with butter breakfast mix veg vegetable makhan">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Mix Veg Paratha (2 Pc) + Butter</span><span class="dots" aria-hidden="true"></span><span class="price">₹130</span></div>
+            <p class="desc">Two mixed vegetable parathas served with butter</p>
+          </div>
+        </div>
+
+        <!-- Poha -->
+        <div class="item" data-category="breakfast" data-search="poha flattened rice tempered with mustard seeds onion and mild spices breakfast pohe pauwa">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Poha</span><span class="dots" aria-hidden="true"></span><span class="price">₹80</span></div>
+            <p class="desc">Flattened rice tempered with mustard seeds, onion and mild spices</p>
+          </div>
+        </div>
+
+        <!-- Upma -->
+        <div class="item" data-category="breakfast" data-search="upma savoury semolina cooked with vegetables and mild spices breakfast uppma rava sooji">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Upma</span><span class="dots" aria-hidden="true"></span><span class="price">₹80</span></div>
+            <p class="desc">Savoury semolina cooked with vegetables and mild spices</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== Snacks &amp; Cafe Bites (6 items) ===== -->
+    <section class="category" id="cat-snacks" data-category="snacks">
+      <div class="cat-head">
+        <h2>Snacks &amp; Cafe Bites</h2>
+        <p>Crisp, quick and comforting</p>
+        <div class="cat-rule" aria-hidden="true"><i></i></div>
+      </div>
+      <div class="items">
+
+        <!-- Veg Sandwich (Grilled) -->
+        <div class="item" data-category="snacks" data-search="veg sandwich grilled grilled sandwich filled with fresh vegetables and chutney snacks &amp; cafe bites veg sandwich grilled toast">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Veg Sandwich (Grilled)</span><span class="dots" aria-hidden="true"></span><span class="price">₹100</span></div>
+            <p class="desc">Grilled sandwich filled with fresh vegetables and chutney</p>
+          </div>
+        </div>
+
+        <!-- Cheese Sandwich (Grilled) -->
+        <div class="item" data-category="snacks" data-search="cheese sandwich grilled grilled sandwich with vegetables and melted cheese snacks &amp; cafe bites cheese sandwich grilled toast">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Cheese Sandwich (Grilled)</span><span class="dots" aria-hidden="true"></span><span class="price">₹140</span></div>
+            <p class="desc">Grilled sandwich with vegetables and melted cheese</p>
+          </div>
+        </div>
+
+        <!-- Mix Pakode (1 Plate) -->
+        <div class="item" data-category="snacks" data-search="mix pakode 1 plate a plate of crisp mixed vegetable fritters snacks &amp; cafe bites pakode pakoda pakora pakoras bhajiya bhajji">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Mix Pakode (1 Plate)</span><span class="dots" aria-hidden="true"></span><span class="price">₹100</span></div>
+            <p class="desc">A plate of crisp mixed vegetable fritters</p>
+          </div>
+        </div>
+
+        <!-- Aloo Pakode (1 Plate) -->
+        <div class="item" data-category="snacks" data-search="aloo pakode 1 plate a plate of crisp potato fritters in spiced gram flour snacks &amp; cafe bites pakode pakoda pakora pakoras bhajiya aloo potato">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Aloo Pakode (1 Plate)</span><span class="dots" aria-hidden="true"></span><span class="price">₹80</span></div>
+            <p class="desc">A plate of crisp potato fritters in spiced gram flour</p>
+          </div>
+        </div>
+
+        <!-- Bread Pakoda (2 Pc) -->
+        <div class="item" data-category="snacks" data-search="bread pakoda 2 pc two slices of bread stuffed with spiced potato and fried golden snacks &amp; cafe bites pakoda pakode pakora bread">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Bread Pakoda (2 Pc)</span><span class="dots" aria-hidden="true"></span><span class="price">₹70</span></div>
+            <p class="desc">Two slices of bread stuffed with spiced potato and fried golden</p>
+          </div>
+        </div>
+
+        <!-- Masala Maggi -->
+        <div class="item" data-category="snacks" data-search="masala maggi classic masala noodles a himalayan traveller&#x27;s favourite snacks &amp; cafe bites maggi maggie noodles">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Masala Maggi</span><span class="dots" aria-hidden="true"></span><span class="price">₹80</span></div>
+            <p class="desc">Classic masala noodles, a Himalayan traveller&#x27;s favourite</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== Tea &amp; Coffee (7 items) ===== -->
+    <section class="category" id="cat-tea-coffee" data-category="tea-coffee">
+      <div class="cat-head">
+        <h2>Tea &amp; Coffee</h2>
+        <p>To sip while the mist rolls over the hills</p>
+        <div class="cat-rule" aria-hidden="true"><i></i></div>
+      </div>
+      <div class="items">
+
+        <!-- Masala Chai -->
+        <div class="item" data-category="tea-coffee" data-search="masala chai milk tea brewed with ginger cardamom and warming spices tea &amp; coffee chai tea masala">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Masala Chai</span><span class="dots" aria-hidden="true"></span><span class="price">₹30</span></div>
+            <p class="desc">Milk tea brewed with ginger, cardamom and warming spices</p>
+          </div>
+        </div>
+
+        <!-- Adrak Chai -->
+        <div class="item" data-category="tea-coffee" data-search="adrak chai milk tea brewed with fresh ginger tea &amp; coffee chai tea adrak ginger">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Adrak Chai</span><span class="dots" aria-hidden="true"></span><span class="price">₹30</span></div>
+            <p class="desc">Milk tea brewed with fresh ginger</p>
+          </div>
+        </div>
+
+        <!-- Black Coffee -->
+        <div class="item" data-category="tea-coffee" data-search="black coffee hot coffee served without milk tea &amp; coffee coffee">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Black Coffee</span><span class="dots" aria-hidden="true"></span><span class="price">₹50</span></div>
+            <p class="desc">Hot coffee served without milk</p>
+          </div>
+        </div>
+
+        <!-- Milk Coffee -->
+        <div class="item" data-category="tea-coffee" data-search="milk coffee hot coffee with milk tea &amp; coffee coffee">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Milk Coffee</span><span class="dots" aria-hidden="true"></span><span class="price">₹60</span></div>
+            <p class="desc">Hot coffee with milk</p>
+          </div>
+        </div>
+
+        <!-- Green Tea -->
+        <div class="item" data-category="tea-coffee" data-search="green tea light and refreshing green tea tea &amp; coffee tea">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Green Tea</span><span class="dots" aria-hidden="true"></span><span class="price">₹40</span></div>
+            <p class="desc">Light and refreshing green tea</p>
+          </div>
+        </div>
+
+        <!-- Lemon Tea -->
+        <div class="item" data-category="tea-coffee" data-search="lemon tea tea with a refreshing hint of lemon tea &amp; coffee tea nimbu">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Lemon Tea</span><span class="dots" aria-hidden="true"></span><span class="price">₹40</span></div>
+            <p class="desc">Tea with a refreshing hint of lemon</p>
+          </div>
+        </div>
+
+        <!-- Hot Milk -->
+        <div class="item" data-category="tea-coffee" data-search="hot milk a warm glass of milk tea &amp; coffee milk doodh">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Hot Milk</span><span class="dots" aria-hidden="true"></span><span class="price">₹50</span></div>
+            <p class="desc">A warm glass of milk</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== Main Course (14 items) ===== -->
+    <section class="category" id="cat-mains" data-category="mains">
+      <div class="cat-head">
+        <h2>Main Course</h2>
+        <p>Homestyle curries and dals for lunch and dinner</p>
+        <div class="cat-rule" aria-hidden="true"><i></i></div>
+      </div>
+      <div class="items">
+
+        <!-- Dal Makhani -->
+        <div class="item" data-category="mains" data-search="dal makhani black lentils slow-cooked with butter and cream main course daal dhal">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Dal Makhani</span><span class="dots" aria-hidden="true"></span><span class="price">₹180</span></div>
+            <p class="desc">Black lentils slow-cooked with butter and cream</p>
+          </div>
+        </div>
+
+        <!-- Dal Tadka -->
+        <div class="item" data-category="mains" data-search="dal tadka yellow lentils tempered with cumin garlic and ghee main course daal dhal tarka">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Dal Tadka</span><span class="dots" aria-hidden="true"></span><span class="price">₹150</span></div>
+            <p class="desc">Yellow lentils tempered with cumin, garlic and ghee</p>
+          </div>
+        </div>
+
+        <!-- Kadhai Paneer -->
+        <div class="item" data-category="mains" data-search="kadhai paneer paneer and peppers cooked with freshly pounded kadhai spices main course kadhai kadai karahi cottage cheese">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Kadhai Paneer</span><span class="dots" aria-hidden="true"></span><span class="price">₹240</span></div>
+            <p class="desc">Paneer and peppers cooked with freshly pounded kadhai spices</p>
+          </div>
+        </div>
+
+        <!-- Shahi Paneer -->
+        <div class="item" data-category="mains" data-search="shahi paneer paneer simmered in a rich mildly sweet creamy gravy main course shahi shai cottage cheese">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Shahi Paneer</span><span class="dots" aria-hidden="true"></span><span class="price">₹240</span></div>
+            <p class="desc">Paneer simmered in a rich, mildly sweet creamy gravy</p>
+          </div>
+        </div>
+
+        <!-- Matar Paneer -->
+        <div class="item" data-category="mains" data-search="matar paneer paneer and green peas in a spiced tomato gravy main course matar mutter mattar peas cottage cheese">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Matar Paneer</span><span class="dots" aria-hidden="true"></span><span class="price">₹220</span></div>
+            <p class="desc">Paneer and green peas in a spiced tomato gravy</p>
+          </div>
+        </div>
+
+        <!-- Palak Paneer -->
+        <div class="item" data-category="mains" data-search="palak paneer paneer in a smooth spiced spinach gravy main course palak spinach cottage cheese">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Palak Paneer</span><span class="dots" aria-hidden="true"></span><span class="price">₹220</span></div>
+            <p class="desc">Paneer in a smooth, spiced spinach gravy</p>
+          </div>
+        </div>
+
+        <!-- Mix Veg -->
+        <div class="item" data-category="mains" data-search="mix veg seasonal vegetables cooked in a homestyle spiced gravy main course mix veg vegetable sabzi sabji">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Mix Veg</span><span class="dots" aria-hidden="true"></span><span class="price">₹170</span></div>
+            <p class="desc">Seasonal vegetables cooked in a homestyle spiced gravy</p>
+          </div>
+        </div>
+
+        <!-- Aloo Gobhi -->
+        <div class="item" data-category="mains" data-search="aloo gobhi potatoes and cauliflower cooked with indian spices main course aloo gobhi gobi cauliflower potato sabzi">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Aloo Gobhi</span><span class="dots" aria-hidden="true"></span><span class="price">₹160</span></div>
+            <p class="desc">Potatoes and cauliflower cooked with Indian spices</p>
+          </div>
+        </div>
+
+        <!-- Bhindi Masala -->
+        <div class="item" data-category="mains" data-search="bhindi masala okra sautéed with onions tomatoes and spices main course bhindi bhendi okra ladyfinger sabzi">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Bhindi Masala</span><span class="dots" aria-hidden="true"></span><span class="price">₹170</span></div>
+            <p class="desc">Okra sautéed with onions, tomatoes and spices</p>
+          </div>
+        </div>
+
+        <!-- Jeera Aloo -->
+        <div class="item" data-category="mains" data-search="jeera aloo potatoes tossed with cumin and spices main course jeera zeera cumin aloo potato">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Jeera Aloo</span><span class="dots" aria-hidden="true"></span><span class="price">₹140</span></div>
+            <p class="desc">Potatoes tossed with cumin and spices</p>
+          </div>
+        </div>
+
+        <!-- Chole Masala -->
+        <div class="item" data-category="mains" data-search="chole masala chickpeas simmered in a tangy onion-tomato masala main course chole chhole chana cholay chickpeas">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Chole Masala</span><span class="dots" aria-hidden="true"></span><span class="price">₹170</span></div>
+            <p class="desc">Chickpeas simmered in a tangy onion-tomato masala</p>
+          </div>
+        </div>
+
+        <!-- Rajma Masala -->
+        <div class="item" data-category="mains" data-search="rajma masala kidney beans simmered in a homestyle spiced gravy main course rajma rajmah kidney beans">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Rajma Masala</span><span class="dots" aria-hidden="true"></span><span class="price">₹170</span></div>
+            <p class="desc">Kidney beans simmered in a homestyle spiced gravy</p>
+          </div>
+        </div>
+
+        <!-- Malai Kofta -->
+        <div class="item" data-category="mains" data-search="malai kofta soft vegetable and paneer dumplings in a creamy gravy main course malai kofta kofta">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Malai Kofta</span><span class="dots" aria-hidden="true"></span><span class="price">₹230</span></div>
+            <p class="desc">Soft vegetable and paneer dumplings in a creamy gravy</p>
+          </div>
+        </div>
+
+        <!-- Seasonal Veg -->
+        <div class="item" data-category="mains" data-search="seasonal veg fresh seasonal vegetables cooked in a homestyle gravy main course seasonal veg vegetable sabzi">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Seasonal Veg</span><span class="dots" aria-hidden="true"></span><span class="price">₹160</span></div>
+            <p class="desc">Fresh seasonal vegetables cooked in a homestyle gravy</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== Rice &amp; Breads (8 items) ===== -->
+    <section class="category" id="cat-rice-breads" data-category="rice-breads">
+      <div class="cat-head">
+        <h2>Rice &amp; Breads</h2>
+        <p>Steamed rice and fresh rotis</p>
+        <div class="cat-rule" aria-hidden="true"><i></i></div>
+      </div>
+      <div class="items">
+
+        <!-- Steamed Rice -->
+        <div class="item" data-category="rice-breads" data-search="steamed rice plain steamed rice rice &amp; breads rice chawal">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Steamed Rice</span><span class="dots" aria-hidden="true"></span><span class="price">₹100</span></div>
+            <p class="desc">Plain steamed rice</p>
+          </div>
+        </div>
+
+        <!-- Jeera Rice -->
+        <div class="item" data-category="rice-breads" data-search="jeera rice rice tempered with cumin rice &amp; breads jeera zeera cumin rice chawal">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Jeera Rice</span><span class="dots" aria-hidden="true"></span><span class="price">₹130</span></div>
+            <p class="desc">Rice tempered with cumin</p>
+          </div>
+        </div>
+
+        <!-- Veg Pulao -->
+        <div class="item" data-category="rice-breads" data-search="veg pulao fragrant rice cooked with mixed vegetables rice &amp; breads pulao pilaf pulav rice">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Veg Pulao</span><span class="dots" aria-hidden="true"></span><span class="price">₹150</span></div>
+            <p class="desc">Fragrant rice cooked with mixed vegetables</p>
+          </div>
+        </div>
+
+        <!-- Veg Biryani + Raita -->
+        <div class="item" data-category="rice-breads" data-search="veg biryani raita spiced vegetable biryani served with raita rice &amp; breads biryani biriyani rice raita">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Veg Biryani + Raita</span><span class="dots" aria-hidden="true"></span><span class="price">₹180</span></div>
+            <p class="desc">Spiced vegetable biryani served with raita</p>
+          </div>
+        </div>
+
+        <!-- Tawa Roti (1 Pc) -->
+        <div class="item" data-category="rice-breads" data-search="tawa roti 1 pc whole-wheat roti cooked on the tawa rice &amp; breads roti chapati chapatti tawa">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Tawa Roti (1 Pc)</span><span class="dots" aria-hidden="true"></span><span class="price">₹15</span></div>
+            <p class="desc">Whole-wheat roti cooked on the tawa</p>
+          </div>
+        </div>
+
+        <!-- Butter Roti (1 Pc) -->
+        <div class="item" data-category="rice-breads" data-search="butter roti 1 pc whole-wheat roti brushed with butter rice &amp; breads roti chapati chapatti butter">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Butter Roti (1 Pc)</span><span class="dots" aria-hidden="true"></span><span class="price">₹20</span></div>
+            <p class="desc">Whole-wheat roti brushed with butter</p>
+          </div>
+        </div>
+
+        <!-- Plain Paratha (1 Pc) -->
+        <div class="item" data-category="rice-breads" data-search="plain paratha 1 pc layered whole-wheat paratha rice &amp; breads paratha parantha parotha">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Plain Paratha (1 Pc)</span><span class="dots" aria-hidden="true"></span><span class="price">₹40</span></div>
+            <p class="desc">Layered whole-wheat paratha</p>
+          </div>
+        </div>
+
+        <!-- Butter Paratha (1 Pc) -->
+        <div class="item" data-category="rice-breads" data-search="butter paratha 1 pc layered whole-wheat paratha with butter rice &amp; breads paratha parantha parotha butter">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Butter Paratha (1 Pc)</span><span class="dots" aria-hidden="true"></span><span class="price">₹50</span></div>
+            <p class="desc">Layered whole-wheat paratha with butter</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== Thalis (2 items) ===== -->
+    <section class="category" id="cat-thalis" data-category="thalis">
+      <div class="cat-head">
+        <h2>Thalis</h2>
+        <p>A complete meal on one plate</p>
+        <div class="cat-rule" aria-hidden="true"><i></i></div>
+      </div>
+      <div class="items">
+
+        <!-- Veg Thali -->
+        <div class="item" data-category="thalis" data-search="veg thali dal 1 sabzi rice 4 roti salad thalis thali thaali meal platter">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Veg Thali</span><span class="dots" aria-hidden="true"></span><span class="price">₹220</span></div>
+            <p class="desc">Dal, 1 Sabzi, Rice, 4 Roti, Salad</p>
+          </div>
+        </div>
+
+        <!-- Special Thali -->
+        <div class="item" data-category="thalis" data-search="special thali dal makhani paneer 1 sabzi jeera rice 4 butter roti salad sweet thalis thali thaali meal platter special">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Special Thali</span><span class="dots" aria-hidden="true"></span><span class="price">₹320</span></div>
+            <p class="desc">Dal Makhani, Paneer, 1 Sabzi, Jeera Rice, 4 Butter Roti, Salad, Sweet</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== Sides &amp; Extras (4 items) ===== -->
+    <section class="category" id="cat-sides" data-category="sides">
+      <div class="cat-head">
+        <h2>Sides &amp; Extras</h2>
+        <p>Little additions to complete your meal</p>
+        <div class="cat-rule" aria-hidden="true"><i></i></div>
+      </div>
+      <div class="items">
+
+        <!-- Mix Veg Raita -->
+        <div class="item" data-category="sides" data-search="mix veg raita cool yoghurt mixed with vegetables and roasted cumin sides &amp; extras raita yogurt yoghurt curd dahi">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Mix Veg Raita</span><span class="dots" aria-hidden="true"></span><span class="price">₹70</span></div>
+            <p class="desc">Cool yoghurt mixed with vegetables and roasted cumin</p>
+          </div>
+        </div>
+
+        <!-- Dahi (1 Bowl) -->
+        <div class="item" data-category="sides" data-search="dahi 1 bowl a bowl of fresh curd optional sides &amp; extras dahi curd yogurt yoghurt optional">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Dahi (1 Bowl)</span><span class="dots" aria-hidden="true"></span><span class="price">₹50</span></div>
+            <p class="desc">A bowl of fresh curd (optional)</p>
+          </div>
+        </div>
+
+        <!-- Salad Plate -->
+        <div class="item" data-category="sides" data-search="salad plate a plate of fresh sliced salad sides &amp; extras salad">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Salad Plate</span><span class="dots" aria-hidden="true"></span><span class="price">₹60</span></div>
+            <p class="desc">A plate of fresh sliced salad</p>
+          </div>
+        </div>
+
+        <!-- Butter (1 Cube) -->
+        <div class="item" data-category="sides" data-search="butter 1 cube a cube of butter sides &amp; extras butter makhan">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Butter (1 Cube)</span><span class="dots" aria-hidden="true"></span><span class="price">₹30</span></div>
+            <p class="desc">A cube of butter</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+  <p class="empty" id="empty" role="status">No dishes found. Try another search.</p>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <svg class="mtn" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 0 L400 0 L400 26 L350 44 L300 22 L250 48 L190 18 L140 46 L90 24 L40 50 L0 30 Z" fill="#16301f"/>
+    </svg>
+    <svg class="logo" viewBox="0 0 120 120" aria-hidden="true">
+      <circle cx="60" cy="60" r="56" fill="none" stroke="#d8b978" stroke-width="2"/>
+      <path d="M18 84 L42 46 L56 62 L72 40 L104 84 Z" fill="#d8b978" opacity=".9"/>
+      <path d="M72 40 L65 51 L69 49 L72 53 L76 48 L79 51 Z" fill="#16301f"/>
+      <line x1="22" y1="86" x2="98" y2="86" stroke="#d8b978" stroke-width="1.5"/>
+    </svg>
+    <div class="resort">Yoga Vedant Wellness Resort</div>
+    <div class="place">Dhanaulti, Uttarakhand</div>
+    <div class="veg-legend"><span class="veg" aria-hidden="true"></span> Pure vegetarian kitchen</div>
+    <div class="small">Prices in INR (₹) · Inclusive of all taxes</div>
+  </footer>
+</div>
+
+<script>
+/* =====================================================================
+ *  MENU INTERACTIONS (optional enhancement)
+ *  The full menu is already in the HTML above, so the page works with
+ *  JavaScript disabled. This script only adds live search and category
+ *  filtering by showing/hiding the existing dish cards.
+ * ===================================================================== */
+(function () {
+  "use strict";
+  var searchEl = document.getElementById("search");
+  var clearEl  = document.getElementById("clear");
+  var emptyEl  = document.getElementById("empty");
+  var tabsEl   = document.getElementById("tabs");
+  var controls = document.querySelector(".controls");
+  var sections = Array.prototype.slice.call(document.querySelectorAll("#menu .category"));
+  var tabs     = Array.prototype.slice.call(tabsEl.querySelectorAll(".tab"));
+  var activeCat = "all";
+
+  function words(q) {
+    return q.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  }
+
+  function applyFilters() {
+    var terms = words(searchEl.value);
+    var totalVisible = 0;
+
+    sections.forEach(function (sec) {
+      var inCat = activeCat === "all" || sec.getAttribute("data-category") === activeCat;
+      var visibleHere = 0;
+      Array.prototype.forEach.call(sec.querySelectorAll(".item"), function (card) {
+        var hay = (card.getAttribute("data-search") || card.textContent).toLowerCase();
+        var match = inCat && terms.every(function (w) { return hay.indexOf(w) !== -1; });
+        card.hidden = !match;
+        if (match) visibleHere++;
+      });
+      sec.hidden = visibleHere === 0;          // hide categories with no matches
+      totalVisible += visibleHere;
+    });
+
+    emptyEl.hidden = totalVisible !== 0;       // "No dishes found" state
+    emptyEl.style.display = totalVisible === 0 ? "block" : "none";
+    clearEl.style.display = searchEl.value ? "block" : "none";
+
+    // Active tab highlight
+    tabs.forEach(function (t) {
+      var on = t.getAttribute("data-category") === activeCat;
+      t.classList.toggle("is-active", on);
+      t.setAttribute("aria-selected", on ? "true" : "false");
+    });
+  }
+
+  function scrollToMenuTop() {
+    var top = controls.offsetTop;
+    if (window.scrollY > top) window.scrollTo({ top: top, behavior: "smooth" });
+  }
+
+  // Live search
+  searchEl.addEventListener("input", applyFilters);
+  searchEl.addEventListener("search", applyFilters);
+
+  // Single Clear button
+  clearEl.addEventListener("click", function () {
+    searchEl.value = "";
+    applyFilters();
+    searchEl.focus();
+  });
+
+  // Category tabs
+  tabsEl.addEventListener("click", function (ev) {
+    var tab = ev.target.closest ? ev.target.closest(".tab") : null;
+    if (!tab) return;
+    ev.preventDefault();                       // don't jump via the anchor
+    activeCat = tab.getAttribute("data-category") || "all";
+    applyFilters();
+    if (tab.scrollIntoView) tab.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+    scrollToMenuTop();
+  });
+
+  applyFilters();
+})();
+</script>
+</body>
+</html>
